@@ -92,9 +92,15 @@ LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/login/"
 LOGIN_URL = "/login/"
 
-# Static & Media files
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / "staticfiles" # Hostingda static fayllar yig'ilishi uchun shart!
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# === WHITENOISE SOZLAMASI ===
+STORAGES = {
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
